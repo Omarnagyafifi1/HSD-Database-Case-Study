@@ -5,17 +5,21 @@ A database project for the Heather Sweeney Designs (HSD) case study. It includes
 ## Project layout
 
     Database_CaseStudy/
+    ├── .gitattributes
     ├── README.md
     ├── HSD-Database/
     │   ├── HSD-Create-Tables.sql
     │   ├── HSD-Insert-Data.sql
     │   ├── HSD-Queries.sql
     │   └── HSD-Create-Views-and-Functions.sql
-    └── HSD-Database-SQL-Server/
-        ├── HSD-Create-Tables.sql
-        ├── HSD-Insert-Data.sql
-        ├── HSD-Queries.sql
-        └── HSD-Create-Views-and-Functions.sql
+    ├── HSD-Database-SQL-Server/
+    │   ├── HSD-Create-Tables.sql
+    │   ├── HSD-Insert-Data.sql
+    │   ├── HSD-Queries.sql
+    │   └── HSD-Create-Views-and-Functions.sql
+    └── docs/
+        ├── HSD-Database-Case-Study.pdf
+        └── HSD-ER-Diagram.png
 
 Each dialect has a separate four-script set. Questions A-D are documented as comments in each HSD-Queries.sql, as requested by the brief. The row-clearing statements for Q are also comments and will not execute.
 
@@ -83,6 +87,10 @@ The schema contains seven tables:
 | PRODUCT | Videos, video companions, and books | Product number primary key; product type is checked |
 | INVOICE | Sales, payment, and totals | Auto-increment number starts at 35000 |
 | LINE_ITEM | Products and quantities on invoices | Composite invoice/line key |
+
+### Supplied ER diagram
+
+![HSD entity-relationship diagram](docs/HSD-ER-Diagram.png)
 
 The main relationships are:
 
@@ -197,9 +205,9 @@ Question Q asks for the minimum DELETE statements that empty all tables while ke
 
 ## Repository
 
+The private GitHub repository is [HSD-Database-Case-Study](https://github.com/Omarnagyafifi1/HSD-Database-Case-Study). The PDF report is [docs/HSD-Database-Case-Study.pdf](docs/HSD-Database-Case-Study.pdf), and the supplied diagram is [docs/HSD-ER-Diagram.png](docs/HSD-ER-Diagram.png). GitHub sign-in and repository access are required.
+
 This directory is initialized as a local Git repository on the main branch. To commit later edits, run:
 
-    git add README.md HSD-Database
+    git add README.md HSD-Database HSD-Database-SQL-Server docs
     git commit -m "Describe your change"
-
-To publish it on a hosting service, create an empty remote repository there and add its URL with git remote add origin <repository-url>. No hosting remote is configured for this local repository.
