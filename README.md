@@ -6,6 +6,7 @@ A database project for the Heather Sweeney Designs (HSD) case study. It includes
 
     Database_CaseStudy/
     ├── .gitattributes
+    ├── .gitignore
     ├── README.md
     ├── HSD-Database/
     │   ├── HSD-Create-Tables.sql
