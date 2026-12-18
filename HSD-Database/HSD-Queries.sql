@@ -93,10 +93,18 @@ FROM INVOICE;
 UPDATE PRODUCT
 SET UnitPrice = 34.95
 WHERE ProductNumber = 'VK004';
+-- Check O: VK004 should now have UnitPrice 34.95.
+SELECT ProductNumber, UnitPrice
+FROM PRODUCT
+WHERE ProductNumber = 'VK004';
 
 -- P. Restore the VK004 price to 24.95.
 UPDATE PRODUCT
 SET UnitPrice = 24.95
+WHERE ProductNumber = 'VK004';
+-- Check P: VK004 should now have UnitPrice 24.95 again.
+SELECT ProductNumber, UnitPrice
+FROM PRODUCT
 WHERE ProductNumber = 'VK004';
 
 -- Q. DO NOT RUN ON A REAL DATABASE. These five DELETE statements remove all rows

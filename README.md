@@ -1,26 +1,32 @@
 # Heather Sweeney Designs Database Case Study
 
-A MySQL project for the Heather Sweeney Designs (HSD) case study. It models customers, seminar attendance, customer contacts, products, invoices, and invoice line items, then answers the case questions with SQL queries, aggregates, updates, a stored function, and views.
+A database project for the Heather Sweeney Designs (HSD) case study. It includes complete MySQL and Microsoft SQL Server versions. Each version models customers, seminar attendance, customer contacts, products, invoices, and invoice line items, then answers the case questions with SQL queries, aggregates, updates, a stored function, and views.
 
 ## Project layout
 
     Database_CaseStudy/
     ├── README.md
-    └── HSD-Database/
+    ├── HSD-Database/
+    │   ├── HSD-Create-Tables.sql
+    │   ├── HSD-Insert-Data.sql
+    │   ├── HSD-Queries.sql
+    │   └── HSD-Create-Views-and-Functions.sql
+    └── HSD-Database-SQL-Server/
         ├── HSD-Create-Tables.sql
         ├── HSD-Insert-Data.sql
         ├── HSD-Queries.sql
         └── HSD-Create-Views-and-Functions.sql
 
-Each SQL script handles the matching case-study part. Questions A-D are documented as comments in HSD-Queries.sql, as requested by the brief. The row-clearing statements for Q are also comments and will not execute.
+Each dialect has a separate four-script set. Questions A-D are documented as comments in each HSD-Queries.sql, as requested by the brief. The row-clearing statements for Q are also comments and will not execute.
 
 ## Requirements
 
-- MySQL 8.0.16 or newer, or MariaDB 10.11. These versions support the CHECK constraints used here.
-- A MySQL account with permission to create a database, tables, views, and stored functions.
-- MySQL Workbench is optional; the scripts can also be run with the MySQL command-line client.
+- MySQL 8.0.16 or newer, or MariaDB 10.11, for the MySQL edition. These versions support the CHECK constraints used here.
+- Microsoft SQL Server 2012 or newer for the T-SQL edition.
+- A database account with permission to create a database, tables, views, and stored functions.
+- MySQL Workbench or SQL Server Management Studio (SSMS) is optional; command-line alternatives are included below.
 
-The scripts use standard MySQL syntax and ISO date and 24-hour time values. Table names are uppercase to match the case study and to behave consistently on case-sensitive MySQL installations.
+The MySQL edition uses ISO date and 24-hour time values. Table names are uppercase to match the case study and to behave consistently on case-sensitive MySQL installations. In that edition, SQL Server IDENTITY columns become AUTO_INCREMENT columns, the invoice sequence starts with the INVOICE table's AUTO_INCREMENT option, generated keys use explicit insert column lists, and the scalar function is declared DETERMINISTIC. The SQL Server edition uses IDENTITY(1,1) for customer and seminar keys, IDENTITY(35000,1) for invoice numbers, T-SQL batches separated with GO, and a scalar-valued function.
 
 ## Setup and run order
 
@@ -44,6 +50,25 @@ From the HSD-Database directory, run the following in Command Prompt, Git Bash, 
     mysql -u root -p < HSD-Create-Views-and-Functions.sql
 
 Replace root with your MySQL username if needed. Enter the password when prompted. Run each command after the previous one finishes successfully.
+
+### SQL Server Management Studio
+
+1. Connect to your SQL Server instance.
+2. Open and execute HSD-Database-SQL-Server/HSD-Create-Tables.sql. It creates HSD if needed, then creates the seven tables in the dbo schema.
+3. Open and execute HSD-Database-SQL-Server/HSD-Insert-Data.sql once to load the sample records.
+4. Open and execute HSD-Database-SQL-Server/HSD-Queries.sql for questions E-P. Questions A-D are comments; the destructive statements in Q are commented out.
+5. Open and execute HSD-Database-SQL-Server/HSD-Create-Views-and-Functions.sql to create and demonstrate the views and scalar function.
+
+### SQL Server command line
+
+From the HSD-Database-SQL-Server directory, use sqlcmd. Replace localhost with your instance name. For Windows authentication:
+
+    sqlcmd -S localhost -E -i HSD-Create-Tables.sql
+    sqlcmd -S localhost -E -i HSD-Insert-Data.sql
+    sqlcmd -S localhost -E -i HSD-Queries.sql
+    sqlcmd -S localhost -E -i HSD-Create-Views-and-Functions.sql
+
+For SQL Server authentication, use -U with your login and allow sqlcmd to prompt for the password. The T-SQL files use GO batch separators, so run them through SSMS or sqlcmd.
 
 ## Database model
 
@@ -79,12 +104,12 @@ The CONTACT.ContactNumber and LINE_ITEM.LineNumber values restart within each cu
 
 | Script | Contents |
 | --- | --- |
-| HSD-Create-Tables.sql | Creates HSD, seven tables, primary and foreign keys, defaults, and CHECK constraints |
-| HSD-Insert-Data.sql | Inserts the 12 customers, 6 seminars, attendance, contacts, 10 products, 17 invoices, and 50 line items |
-| HSD-Queries.sql | Answers A-Q: table listings, filters, subquery and join versions, distinct lists, aggregates, price updates, and commented cleanup SQL |
-| HSD-Create-Views-and-Functions.sql | Creates InvoiceSummaryView, FirstNameFirst, and CustomerInvoiceSummaryView, with sample SELECTs |
+| HSD-Create-Tables.sql | In each dialect folder: creates HSD and the seven tables, keys, defaults, CHECK constraints, and referential actions |
+| HSD-Insert-Data.sql | In each dialect folder: inserts 12 customers, 6 seminars, 14 attendance links, 42 contacts, 10 products, 17 invoices, and 50 line items |
+| HSD-Queries.sql | In each dialect folder: answers A-Q with listings, filters, subquery and join versions, distinct lists, aggregates, price changes and checks, and commented cleanup SQL |
+| HSD-Create-Views-and-Functions.sql | In each dialect folder: creates InvoiceSummaryView, FirstNameFirst, and CustomerInvoiceSummaryView, with sample SELECTs |
 
-The view/function script creates FirstNameFirst before CustomerInvoiceSummaryView because that view calls the function. The script drops these objects before recreating them, so its DDL can be rerun.
+Both view/function scripts create FirstNameFirst before CustomerInvoiceSummaryView because that view calls the function. They drop dependent objects before recreating them, so their DDL can be rerun.
 
 ## Expected reference results
 
@@ -100,12 +125,65 @@ After loading the sample data, the table row counts should be:
 | INVOICE | 17 |
 | LINE_ITEM | 50 |
 
-The reference solutions report these aggregate results:
+The results below are the reference outputs printed in Part 2 of the case study. They are included for comparison and are not a claim that these scripts were run in this workspace.
 
-- SumOfSubTotal: 940.89
-- AverageOfSubTotal: 55.346471
-- The query for customers who purchased videos returns 23 unique customer/video pairs.
-- The seminar video invoice lookup returns invoices 35002, 35003, 35004, 35005, 35007, 35012, and 35015.
+| Question | Reference output |
+| --- | --- |
+| E | The seven tables return the row counts shown above. |
+| F | Kathy Foxtrot (972-233-6234), Sally George (972-233-6345), Shawn Hullett (972-233-6456), and Jenny Tyler (972-233-6567). |
+| G | Jenny Tyler (972-233-6567). |
+| H and I | Invoice numbers 35002, 35003, 35004, 35005, 35007, 35012, and 35015. The subquery and join versions return the same set. |
+| J | Joan Wayne (817-871-8245), Jenny Tyler (972-233-6567), Shawn Hullett (972-233-6456), Sally George (972-233-6345), and Kathy Foxtrot (972-233-6234), in the requested descending name order. |
+| K | 23 unique customer/video pairs. The customer/video number combinations are listed below. |
+| L | SumOfSubTotal = 940.89. |
+| M | AverageOfSubTotal = 55.346471. |
+| N | SumOfSubTotal = 940.89 and AverageOfSubTotal = 55.346471. |
+| O | VK004 UnitPrice = 34.95 after the update. |
+| P | VK004 UnitPrice = 24.95 after restoring the original price. |
+| R | InvoiceSummaryView returns invoice line details; its sample SELECT displays the first 8 rows. |
+| S | FirstNameFirst('Steve', 'Smith') returns Steve Smith. |
+| T | CustomerInvoiceSummaryView returns invoice/customer details; its sample SELECT displays the first 6 rows. |
+
+The reference sample rows shown for R are:
+
+| Invoice | Date | Line | Product | Description | Unit price |
+| ---: | --- | ---: | --- | --- | ---: |
+| 35000 | 2017-10-15 | 1 | VK001 | Kitchen Remodeling Basics | 14.95 |
+| 35000 | 2017-10-15 | 2 | VB001 | Kitchen Remodeling Basics | 7.99 |
+| 35001 | 2017-10-25 | 1 | VK001 | Kitchen Remodeling Basics | 14.95 |
+| 35001 | 2017-10-25 | 2 | VB001 | Kitchen Remodeling Basics | 7.99 |
+| 35001 | 2017-10-25 | 3 | BK001 | Kitchen Remodeling Basics For Everyone | 24.95 |
+| 35002 | 2017-12-20 | 1 | VK004 | Heather Sweeney Seminar Live in Dallas on 25-OCT-16 | 24.95 |
+| 35003 | 2018-03-25 | 1 | VK002 | Advanced Kitchen Remodeling | 14.95 |
+| 35003 | 2018-03-25 | 2 | BK002 | Advanced Kitchen Remodeling For Everyone | 24.95 |
+
+The reference sample rows shown for T are:
+
+| Invoice | Date | Customer | Email | Total |
+| ---: | --- | --- | --- | ---: |
+| 35000 | 2017-10-15 | Ralph Able | Ralph.Able@somewhere.com | 30.20 |
+| 35001 | 2017-10-25 | Susan Baker | Susan.Baker@elsewhere.com | 56.57 |
+| 35002 | 2017-12-20 | Sally George | Sally.George@somewhere.com | 32.32 |
+| 35003 | 2018-03-25 | Susan Baker | Susan.Baker@elsewhere.com | 74.50 |
+| 35004 | 2018-03-27 | Kathy Foxtrot | Kathy.Foxtrot@somewhere.com | 106.14 |
+| 35005 | 2018-03-27 | Sally George | Sally.George@somewhere.com | 106.15 |
+
+### Question K customer/video combinations
+
+The output is sorted by last name descending, first name descending, and product number descending. Product numbers map to these descriptions: VK004 is Heather Sweeney Seminar Live in Dallas on 25-OCT-16; VK003 is Kitchen Remodeling Dallas Style; VK002 is Advanced Kitchen Remodeling; VK001 is Kitchen Remodeling Basics. Product descriptions are repeated on each matching output row.
+
+| Customer | Video product numbers |
+| --- | --- |
+| Joan Wayne | VK004, VK003, VK002 |
+| Jenny Tyler | VK004, VK003, VK002 |
+| Bobbi Pearson | VK002, VK001 |
+| Nancy Jacobs | VK001 |
+| Shawn Hullett | VK004, VK003 |
+| Sally George | VK004, VK003, VK002 |
+| Kathy Foxtrot | VK004, VK003, VK002 |
+| Sam Eagleton | VK001 |
+| Susan Baker | VK004, VK002, VK001 |
+| Ralph Able | VK002, VK001 |
 
 The UPDATE examples in O and P run in sequence: O changes VK004 to 34.95, then P restores its original 24.95 price.
 
@@ -119,13 +197,9 @@ Question Q asks for the minimum DELETE statements that empty all tables while ke
 
 ## Repository
 
-This directory is intended to be the root of a local Git repository. Initialize it with:
-
-    git init -b main
-
-Then stage and commit the project files:
+This directory is initialized as a local Git repository on the main branch. To commit later edits, run:
 
     git add README.md HSD-Database
-    git commit -m "Add HSD database case study project"
+    git commit -m "Describe your change"
 
-To publish it on a hosting service, create an empty remote repository there and add its URL with git remote add origin <repository-url>.
+To publish it on a hosting service, create an empty remote repository there and add its URL with git remote add origin <repository-url>. No hosting remote is configured for this local repository.
