@@ -31,6 +31,16 @@ Each dialect has a separate four-script set. Questions A-D are documented as com
 - A database account with permission to create a database, tables, views, and stored functions.
 - MySQL Workbench or SQL Server Management Studio (SSMS) is optional; command-line alternatives are included below.
 
+### Recommended workstation
+
+- Windows: Windows 11, 64-bit. This is the easiest setup if you want SSMS and MySQL Workbench.
+- Linux: Ubuntu 24.04 LTS is a supported choice for SQL Server 2025 and MySQL 8.4 LTS. SQL Server 2025 also supports RHEL 9.x and 10.x.
+- Practical hardware for a local engine and GUI: 64-bit, 2-core CPU at 2 GHz or faster, 8 GB RAM, and 20 GB of free disk space. This is a project recommendation, not a vendor minimum.
+- For a new install, use SQL Server 2025 or 2022, or MySQL 8.4 LTS. The scripts' syntax compatibility floors remain SQL Server 2012+, MySQL 8.0.16+, or MariaDB 10.11; these floors are not recommendations to install old unsupported releases.
+- Microsoft lists SQL Server 2025's processor minimum as 1.4 GHz x64, and its memory minimum as 1 GB for most editions (512 MB for Express); Microsoft recommends 2 GHz or faster and at least 4 GB RAM for non-Express editions. Storage needs depend on selected features.
+
+Official platform references: [SQL Server 2025 hardware and Windows requirements](https://learn.microsoft.com/en-us/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2025?view=sql-server-ver17), [SQL Server on Linux supported platforms](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-setup?view=sql-server-ver17), [MySQL supported platform matrix](https://www.mysql.com/support/supportedplatforms/database.html), and [MySQL 8.4 on Windows](https://dev.mysql.com/doc/refman/8.4/en/windows-installation.html).
+
 The MySQL edition uses ISO date and 24-hour time values. Table names are uppercase to match the case study and to behave consistently on case-sensitive MySQL installations. In that edition, SQL Server IDENTITY columns become AUTO_INCREMENT columns, the invoice sequence starts with the INVOICE table's AUTO_INCREMENT option, generated keys use explicit insert column lists, and the scalar function is declared DETERMINISTIC. The SQL Server edition uses IDENTITY(1,1) for customer and seminar keys, IDENTITY(35000,1) for invoice numbers, T-SQL batches separated with GO, and a scalar-valued function.
 
 ## Setup and run order
@@ -206,7 +216,7 @@ Question Q asks for the minimum DELETE statements that empty all tables while ke
 
 ## Repository
 
-The private GitHub repository is [HSD-Database-Case-Study](https://github.com/Omarnagyafifi1/HSD-Database-Case-Study). The PDF report is [docs/HSD-Database-Case-Study.pdf](docs/HSD-Database-Case-Study.pdf), and the supplied diagram is [docs/HSD-ER-Diagram.png](docs/HSD-ER-Diagram.png). GitHub sign-in and repository access are required.
+The public GitHub repository is [HSD-Database-Case-Study](https://github.com/Omarnagyafifi1/HSD-Database-Case-Study). The PDF report is [docs/HSD-Database-Case-Study.pdf](docs/HSD-Database-Case-Study.pdf), and the supplied diagram is [docs/HSD-ER-Diagram.png](docs/HSD-ER-Diagram.png).
 
 This directory is initialized as a local Git repository on the main branch. To commit later edits, run:
 
